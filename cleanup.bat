@@ -1,4 +1,5 @@
 @echo off
+setlocal EnableDelayedExpansion
 rem ============================================================
 rem  ARCHIVO: cleanup.bat
 rem  DESCRIPCION: Modulo de limpieza del sistema.
@@ -41,19 +42,20 @@ rem  SECCION 1: LIMPIAR CARPETA TEMP
 rem ============================================================
 echo  [CLEAN-1] Limpiando carpeta temp\...
 
-if exist "%~dp0temp" (
-    rem Contar archivos antes de limpiar
-    set COUNT=0
-    for %%F in ("%~dp0temp\*.*") do set /a COUNT+=1
+if not exist "%~dp0temp" goto TEMP_NO_EXISTE
 
-    del /q /f "%~dp0temp\*.*" >nul 2>&1
-    for /d %%D in ("%~dp0temp\*") do rd /s /q "%%D" >nul 2>&1
+rem Limpiar archivos y subcarpetas de temp de forma silenciosa
+del /q /f "%~dp0temp\*.*" >nul 2>&1
+for /d %%D in ("%~dp0temp\*") do rd /s /q "%%D" >nul 2>&1
 
-    echo  [OK] Carpeta temp\ limpiada.
-    echo >> "%LOG_FILE_CLEAN%" [%DATE% %TIME%] [INFO] Carpeta temp limpiada
-) else (
-    echo  [INFO] Carpeta temp\ no existe (ya esta limpia).
-)
+echo  [OK] Carpeta temp\ limpiada.
+>> "%LOG_FILE_CLEAN%" echo [%DATE% %TIME%] [INFO] Carpeta temp limpiada
+goto TEMP_LISTA
+
+:TEMP_NO_EXISTE
+echo  [INFO] Carpeta temp\ no existe (ya esta limpia).
+
+:TEMP_LISTA
 
 echo.
 
@@ -62,30 +64,33 @@ rem  SECCION 2: ROTAR LOGS ANTIGUOS
 rem ============================================================
 echo  [CLEAN-2] Gestionando logs del sistema...
 
-if exist "%~dp0logs\deployment.log" (
-    rem Calcular tamano aproximado del log actual
-    for %%F in ("%~dp0logs\deployment.log") do set LOG_SIZE=%%~zF
+if not exist "%~dp0logs\deployment.log" goto LOG_NO_EXISTE
 
-    rem Si el log supera 100KB, hacer backup y comenzar nuevo
-    if %LOG_SIZE% GTR 102400 (
-        echo  [INFO] Log actual supera 100KB. Rotando archivo...
+rem Calcular tamano aproximado del log actual
+for %%F in ("%~dp0logs\deployment.log") do set LOG_SIZE=%%~zF
+if "%LOG_SIZE%"=="" set LOG_SIZE=0
 
-        rem Crear nombre de backup con fecha
-        set LOG_BACKUP=deployment_%DATE:~6,4%%DATE:~3,2%%DATE:~0,2%.log
-        rem Limpiar posibles caracteres invalidos del nombre
-        set LOG_BACKUP=%LOG_BACKUP:/=-%
-        set LOG_BACKUP=%LOG_BACKUP: =_%
+rem Si el log supera 100KB, hacer backup y comenzar nuevo
+if %LOG_SIZE% LEQ 102400 goto LOG_NO_ROTAR
 
-        copy "%~dp0logs\deployment.log" "%~dp0logs\%LOG_BACKUP%" >nul
-        echo. > "%~dp0logs\deployment.log"
-        echo  [OK] Log rotado: logs\%LOG_BACKUP%
-        echo >> "%LOG_FILE_CLEAN%" [%DATE% %TIME%] [INFO] Log rotado a %LOG_BACKUP%
-    ) else (
-        echo  [OK] Log actual: %LOG_SIZE% bytes (no requiere rotacion).
-    )
-) else (
-    echo  [INFO] No existe log actual. Nada que rotar.
-)
+echo  [INFO] Log actual supera 100KB. Rotando archivo...
+set LOG_BACKUP=deployment_%DATE:~6,4%%DATE:~3,2%%DATE:~0,2%.log
+set LOG_BACKUP=%LOG_BACKUP:/=-%
+set LOG_BACKUP=%LOG_BACKUP: =_%
+copy "%~dp0logs\deployment.log" "%~dp0logs\%LOG_BACKUP%" >nul
+echo. > "%~dp0logs\deployment.log"
+echo  [OK] Log rotado: logs\%LOG_BACKUP%
+>> "%LOG_FILE_CLEAN%" echo [%DATE% %TIME%] [INFO] Log rotado a %LOG_BACKUP%
+goto LOG_LISTO
+
+:LOG_NO_ROTAR
+echo  [OK] Log actual: %LOG_SIZE% bytes (no requiere rotacion).
+goto LOG_LISTO
+
+:LOG_NO_EXISTE
+echo  [INFO] No existe log actual. Nada que rotar.
+
+:LOG_LISTO
 
 echo.
 
@@ -115,7 +120,7 @@ if exist "%~dp0node_modules" (
     if /i "%LIMPIAR_NODE%"=="S" (
         rd /s /q "%~dp0node_modules" >nul 2>&1
         echo  [OK] node_modules eliminado.
-        echo >> "%LOG_FILE_CLEAN%" [%DATE% %TIME%] [INFO] node_modules eliminado
+        >> "%LOG_FILE_CLEAN%" echo [%DATE% %TIME%] [INFO] node_modules eliminado
     )
 ) else (
     echo  [OK] No hay cache de Node.js que limpiar.
@@ -135,5 +140,5 @@ echo   - Archivos .tmp/.bak eliminados
 echo  ================================================================
 echo.
 
-echo >> "%LOG_FILE_CLEAN%" [%DATE% %TIME%] [INFO] Limpieza del sistema completada
+>> "%LOG_FILE_CLEAN%" echo [%DATE% %TIME%] [INFO] Limpieza del sistema completada
 exit /b 0

@@ -1,4 +1,5 @@
 temp/
+backup/
 app/src/
 *.tmp
 *.bak

@@ -39,8 +39,7 @@ deployment/
   backup.bat
   cleanup.bat
   README.md
-  DOCUMENTACION_MINIMA.md
-  EVIDENCIAS.md
+  DOCUMENTACION_MINIMA.docx
   app/
     index.html
   backup/
@@ -188,7 +187,7 @@ El log registra validaciones, avisos, errores, inicio de la aplicacion, puertos 
 
 ## Evidencias
 
-La guia completa esta en `EVIDENCIAS.md`. Para una entrega minima se recomiendan capturas de:
+Las capturas de soporte se organizan directamente en la carpeta `evidencias/`. Para una entrega minima se recomiendan capturas de:
 
 1. Inicio de `install.bat`.
 2. Carpetas creadas.

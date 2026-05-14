@@ -94,3 +94,35 @@
 [jue 14/05/2026 15:38:45,47] [INFO] Git verificado OK 
 [jue 14/05/2026 15:38:45,53] [AVISO] MySQL no encontrado en el sistema 
 [jue 14/05/2026 15:38:57,96] [INFO] Repositorio clonado: https://github.com/LorenaRoa25/proyecto-universitario-lorena.git 
+ [jue 14/05/2026 15:52:09,80] [ERROR] MySQL no encontrado en el sistema
+ [jue 14/05/2026 16:05:15,82] [INFO] Archivos de aplicacion verificados
+
+================================================================
+ INICIO DE APLICACION
+ Fecha   : jue 14/05/2026
+ Hora    : 16:05:15,90
+ Puerto  : 8080
+ App     : SistemaUniversitario v1.0.0
+ Entorno : desarrollo
+ DB      : universidad@localhost:3306
+================================================================
+ [jue 14/05/2026 16:05:16,25] [INFO] Servidor Python iniciado en puerto 8080
+ [jue 14/05/2026 16:21:41,05] [ERROR] mysqldump no encontrado
+ [jue 14/05/2026 16:21:45,03] [INFO] === BACKUP COMPLETADO: /05/ 1ju_162141 ===
+[jue 14/05/2026 16:26:10,95] [INFO] Carpeta temp limpiada
+[jue 14/05/2026 16:26:46,38] [INFO] Carpeta temp limpiada
+[jue 14/05/2026 16:26:46,54] [INFO] Limpieza del sistema completada
+[jue 14/05/2026 16:30:03,10] [INFO] Carpeta temp limpiada
+[jue 14/05/2026 16:30:03,21] [INFO] Limpieza del sistema completada
+ [jue 14/05/2026 16:31:15,35] [INFO] Archivos de aplicacion verificados
+
+================================================================
+ INICIO DE APLICACION
+ Fecha   : jue 14/05/2026
+ Hora    : 16:31:15,46
+ Puerto  : 8080
+ App     : SistemaUniversitario v1.0.0
+ Entorno : desarrollo
+ DB      : universidad@localhost:3306
+================================================================
+ [jue 14/05/2026 16:31:15,83] [INFO] Servidor Python iniciado en puerto 8080
