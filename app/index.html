@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Universitario - Dashboard</title>
+    <style>
+        /* ====================================================
+           ESTILOS GENERALES
+           ==================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary:    #1a3a6b;
+            --color-secondary:  #2563eb;
+            --color-accent:     #f59e0b;
+            --color-success:    #10b981;
+            --color-danger:     #ef4444;
+            --color-bg:         #f1f5f9;
+            --color-card:       #ffffff;
+            --color-text:       #1e293b;
+            --color-text-light: #64748b;
+            --shadow:           0 4px 6px -1px rgba(0,0,0,0.1);
+            --radius:           12px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            min-height: 100vh;
+        }
+
+        /* ====================================================
+           BARRA DE NAVEGACION
+           ==================================================== */
+        .navbar {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-brand .icon {
+            font-size: 1.5rem;
+        }
+
+        .navbar-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .status-badge {
+            background: var(--color-success);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.7; }
+        }
+
+        /* ====================================================
+           CONTENIDO PRINCIPAL
+           ==================================================== */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* ====================================================
+           BANNER DE BIENVENIDA
+           ==================================================== */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1e40af 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: 2rem 2.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .welcome-text h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-text p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            opacity: 0.8;
+        }
+
+        /* ====================================================
+           TARJETAS DE ESTADISTICAS
+           ==================================================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 4px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+        }
+
+        .stat-card.blue   { border-color: #3b82f6; }
+        .stat-card.green  { border-color: #10b981; }
+        .stat-card.yellow { border-color: #f59e0b; }
+        .stat-card.purple { border-color: #8b5cf6; }
+        .stat-card.red    { border-color: #ef4444; }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .stat-card.blue   .stat-icon { background: #eff6ff; }
+        .stat-card.green  .stat-icon { background: #ecfdf5; }
+        .stat-card.yellow .stat-icon { background: #fffbeb; }
+        .stat-card.purple .stat-icon { background: #f5f3ff; }
+        .stat-card.red    .stat-icon { background: #fef2f2; }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--color-text);
+        }
+
+        .stat-info p {
+            color: var(--color-text-light);
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        /* ====================================================
+           TABLAS Y SECCIONES
+           ==================================================== */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2col { grid-template-columns: 1fr; }
+            .welcome-banner { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+
+        .section-card {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            background: var(--color-secondary);
+            color: white;
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            background: #f8fafc;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--color-text-light);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tbody td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+        }
+
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background: #f8fafc; }
+
+        .nota-alta   { color: #10b981; font-weight: 700; }
+        .nota-media  { color: #f59e0b; font-weight: 700; }
+        .nota-baja   { color: #ef4444; font-weight: 700; }
+
+        .semestre-badge {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        /* ====================================================
+           INFORMACION DEL SISTEMA (FOOTER)
+           ==================================================== */
+        .system-info {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .system-info h3 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-item {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .info-item label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--color-text-light);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .info-item span {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        /* ====================================================
+           ALERTA DE DEPLOYMENT
+           ==================================================== */
+        .deploy-alert {
+            background: linear-gradient(135deg, #065f46, #047857);
+            color: white;
+            border-radius: var(--radius);
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .deploy-alert .icon { font-size: 1.5rem; }
+        .deploy-alert strong { font-size: 1rem; }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--color-text-light);
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA DE NAVEGACION -->
+<nav class="navbar">
+    <div class="navbar-brand">
+        <span class="icon">🎓</span>
+        <div>
+            <div>Sistema Universitario</div>
+            <div style="font-size:0.72rem; opacity:0.8; font-weight:400;">Plataforma Academica v1.0 - Lorena Roa</div>
+        </div>
+    </div>
+    <div class="navbar-info">
+        <span id="current-time" style="font-size:0.85rem; opacity:0.85;"></span>
+        <span class="status-badge">● SERVIDOR ACTIVO</span>
+    </div>
+</nav>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="main-container">
+
+    <!-- ALERTA DE DEPLOYMENT EXITOSO -->
+    <div class="deploy-alert">
+        <span class="icon">✅</span>
+        <div>
+            <strong>Deployment completado exitosamente</strong>
+            <div style="opacity:0.85; margin-top:2px;">
+                El sistema fue desplegado automaticamente usando el script <code style="background:rgba(255,255,255,0.2); padding:2px 6px; border-radius:4px;">install.bat</code>.
+                Todos los servicios estan operando correctamente.
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER DE BIENVENIDA -->
+    <div class="welcome-banner">
+        <div class="welcome-text">
+            <h1>Sistema Universitario</h1>
+            <p>Panel de administracion academica - Periodo 2025-I</p>
+            <p style="margin-top:8px; font-size:0.82rem; opacity:0.7;">
+                Servidor corriendo en <strong>localhost:8080</strong> •
+                Base de datos: <strong>universidad</strong> •
+                Ambiente: <strong>Desarrollo</strong>
+            </p>
+        </div>
+        <div class="welcome-icon">🏛️</div>
+    </div>
+
+    <!-- ESTADISTICAS PRINCIPALES -->
+    <div class="stats-grid">
+        <div class="stat-card blue">
+            <div class="stat-icon">👨‍🎓</div>
+            <div class="stat-info">
+                <h3>8</h3>
+                <p>Estudiantes Activos</p>
+            </div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-icon">📚</div>
+            <div class="stat-info">
+                <h3>8</h3>
+                <p>Cursos Disponibles</p>
+            </div>
+        </div>
+        <div class="stat-card yellow">
+            <div class="stat-icon">👨‍🏫</div>
+            <div class="stat-info">
+                <h3>5</h3>
+                <p>Profesores</p>
+            </div>
+        </div>
+        <div class="stat-card purple">
+            <div class="stat-icon">📝</div>
+            <div class="stat-info">
+                <h3>16</h3>
+                <p>Inscripciones</p>
+            </div>
+        </div>
+        <div class="stat-card red">
+            <div class="stat-icon">🏫</div>
+            <div class="stat-info">
+                <h3>5</h3>
+                <p>Departamentos</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLAS DE DATOS -->
+    <div class="grid-2col">
+
+        <!-- TABLA DE ESTUDIANTES -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">👨‍🎓 Estudiantes Inscritos</div>
+                <span class="badge">8 registros</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Semestre</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Juan Garcia</td>       <td><span class="semestre-badge">3°</span></td><td style="color:#64748b;font-size:0.82rem">juan.garcia@est...</td></tr>
+                    <tr><td>Laura Martinez</td>    <td><span class="semestre-badge">5°</span></td><td style="color:#64748b;font-size:0.82rem">laura.m@est...</td></tr>
+                    <tr><td>Pedro Sanchez</td>     <td><span class="semestre-badge">1°</span></td><td style="color:#64748b;font-size:0.82rem">pedro.s@est...</td></tr>
+                    <tr><td>Sofia Herrera</td>     <td><span class="semestre-badge">3°</span></td><td style="color:#64748b;font-size:0.82rem">sofia.h@est...</td></tr>
+                    <tr><td>Diego Vargas</td>      <td><span class="semestre-badge">5°</span></td><td style="color:#64748b;font-size:0.82rem">diego.v@est...</td></tr>
+                    <tr><td>Camila Rojas</td>      <td><span class="semestre-badge">1°</span></td><td style="color:#64748b;font-size:0.82rem">camila.r@est...</td></tr>
+                    <tr><td>Andres Moreno</td>     <td><span class="semestre-badge">3°</span></td><td style="color:#64748b;font-size:0.82rem">andres.m@est...</td></tr>
+                    <tr><td>Valentina Cruz</td>    <td><span class="semestre-badge">5°</span></td><td style="color:#64748b;font-size:0.82rem">valentina.c@est...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TABLA DE CURSOS -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">📚 Cursos del Periodo</div>
+                <span class="badge">8 cursos</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Codigo</th>
+                        <th>Curso</th>
+                        <th>Creditos</th>
+                        <th>Inscritos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>ING101</code></td><td>Fundamentos de Prog.</td><td>4</td><td>2</td></tr>
+                    <tr><td><code>CIE101</code></td><td>Calculo Diferencial</td><td>4</td><td>2</td></tr>
+                    <tr><td><code>HUM101</code></td><td>Comunicacion Escrita</td><td>2</td><td>1</td></tr>
+                    <tr><td><code>ING201</code></td><td>Estructuras de Datos</td><td>4</td><td>3</td></tr>
+                    <tr><td><code>ING202</code></td><td>Bases de Datos</td><td>4</td><td>2</td></tr>
+                    <tr><td><code>CIE201</code></td><td>Algebra Lineal</td><td>3</td><td>2</td></tr>
+                    <tr><td><code>ING301</code></td><td>Ingenieria de Software</td><td>4</td><td>3</td></tr>
+                    <tr><td><code>ADM101</code></td><td>Adm. de Empresas</td><td>3</td><td>0</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- NOTAS DE ESTUDIANTES -->
+    <div class="section-card" style="margin-bottom:1.5rem;">
+        <div class="section-header">
+            <div class="section-title">📊 Registro de Notas</div>
+            <span class="badge">10 calificaciones</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Estudiante</th>
+                    <th>Curso</th>
+                    <th>Parcial 1</th>
+                    <th>Parcial 2</th>
+                    <th>Final</th>
+                    <th>Definitiva</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Juan Garcia</td><td>Estructuras de Datos</td>
+                    <td>3.8</td><td>4.0</td><td>3.9</td>
+                    <td class="nota-alta">3.90</td>
+                    <td>✅ Aprobado</td>
+                </tr>
+                <tr>
+                    <td>Juan Garcia</td><td>Bases de Datos</td>
+                    <td>3.5</td><td>3.2</td><td>3.8</td>
+                    <td class="nota-media">3.55</td>
+                    <td>✅ Aprobado</td>
+                </tr>
+                <tr>
+                    <td>Juan Garcia</td><td>Algebra Lineal</td>
+                    <td>4.2</td><td>3.9</td><td>4.5</td>
+                    <td class="nota-alta">4.20</td>
+                    <td>✅ Aprobado</td>
+                </tr>
+                <tr>
+                    <td>Laura Martinez</td><td>Ing. de Software</td>
+                    <td>4.5</td><td>4.8</td><td>4.7</td>
+                    <td class="nota-alta">4.66</td>
+                    <td>✅ Aprobado</td>
+                </tr>
+                <tr>
+                    <td>Pedro Sanchez</td><td>Fund. Programacion</td>
+                    <td>2.8</td><td>3.1</td><td>3.0</td>
+                    <td class="nota-media">2.97</td>
+                    <td>❌ Reprobado</td>
+                </tr>
+                <tr>
+                    <td>Pedro Sanchez</td><td>Calculo Diferencial</td>
+                    <td>3.9</td><td>4.2</td><td>4.0</td>
+                    <td class="nota-alta">4.03</td>
+                    <td>✅ Aprobado</td>
+                </tr>
+                <tr>
+                    <td>Pedro Sanchez</td><td>Comunicacion Escrita</td>
+                    <td>4.0</td><td>3.8</td><td>4.1</td>
+                    <td class="nota-alta">3.98</td>
+                    <td>✅ Aprobado</td>
+                </tr>
+                <tr>
+                    <td>Sofia Herrera</td><td>Estructuras de Datos</td>
+                    <td>2.5</td><td>2.8</td><td>2.9</td>
+                    <td class="nota-baja">2.71</td>
+                    <td>❌ Reprobado</td>
+                </tr>
+                <tr>
+                    <td>Sofia Herrera</td><td>Bases de Datos</td>
+                    <td>3.7</td><td>4.0</td><td>3.8</td>
+                    <td class="nota-alta">3.83</td>
+                    <td>✅ Aprobado</td>
+                </tr>
+                <tr>
+                    <td>Diego Vargas</td><td>Ing. de Software</td>
+                    <td>4.8</td><td>4.9</td><td>5.0</td>
+                    <td class="nota-alta">4.91</td>
+                    <td>✅ Aprobado</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- INFORMACION DEL SISTEMA -->
+    <div class="system-info">
+        <h3>⚙️ Informacion del Sistema Deployment</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <label>Aplicacion</label>
+                <span>SistemaUniversitario v1.0.0</span>
+            </div>
+            <div class="info-item">
+                <label>Ambiente</label>
+                <span>🔧 Desarrollo</span>
+            </div>
+            <div class="info-item">
+                <label>Servidor</label>
+                <span>localhost:8080</span>
+            </div>
+            <div class="info-item">
+                <label>Base de Datos</label>
+                <span>MySQL — universidad</span>
+            </div>
+            <div class="info-item">
+                <label>Deployment Script</label>
+                <span>install.bat</span>
+            </div>
+            <div class="info-item">
+                <label>Fecha de Despliegue</label>
+                <span id="deploy-date">Cargando...</span>
+            </div>
+        </div>
+    </div>
+
+</div><!-- /main-container -->
+
+<footer>
+    Sistema Universitario v1.0.0 &nbsp;|&nbsp;
+    Taller de Automatizacion con .BAT &nbsp;|&nbsp;
+    Universidad &nbsp;|&nbsp; Lorena Roa &nbsp;|&nbsp; 2025
+</footer>
+
+<script>
+    // Actualizar el reloj en la barra de navegacion
+    function actualizarReloj() {
+        const ahora = new Date();
+        const opciones = {
+            weekday: 'short', year: 'numeric', month: 'short',
+            day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
+        };
+        document.getElementById('current-time').textContent =
+            ahora.toLocaleDateString('es-CO', opciones);
+    }
+
+    // Mostrar fecha de despliegue
+    document.getElementById('deploy-date').textContent =
+        new Date().toLocaleString('es-CO');
+
+    // Actualizar reloj cada segundo
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+</script>
+
+</body>
+</html>

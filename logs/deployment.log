@@ -1,0 +1,96 @@
+[mi‚ 13/05/2026 17:31:49,56] [INFO] Conexion a internet verificada correctamente 
+[mi‚ 13/05/2026 17:31:49,71] [INFO] Estructura de carpetas creada correctamente 
+[mi‚ 13/05/2026 17:31:49,86] [AVISO] MySQL no encontrado en el sistema 
+[mi‚ 13/05/2026 17:31:49,94] [INFO] Clonacion omitida - Git no instalado 
+[mi‚ 13/05/2026 17:31:50,04] [INFO] Inicializacion de BD omitida - MySQL no instalado 
+[mi‚ 13/05/2026 17:31:50,19] [INFO] Puerto 8080 verificado y disponible 
+ [mi‚ 13/05/2026 17:31:50,30] [INFO] Archivos de aplicacion verificados
+
+================================================================
+ INICIO DE APLICACION
+ Fecha   : mi‚ 13/05/2026
+ Hora    : 17:31:50,49
+ Puerto  : 8080
+ App     : SistemaUniversitario v1.0.0
+ Entorno : desarrollo
+ DB      : universidad@localhost:3306
+================================================================
+ [mi‚ 13/05/2026 17:31:58,24] [INFO] Servidor Python iniciado en puerto 8080
+ [mi‚ 13/05/2026 18:06:47,22] [INFO] Archivos de aplicacion verificados
+ [mi‚ 13/05/2026 18:06:47,53] [AVISO] Puerto cambiado a 8081
+
+================================================================
+ INICIO DE APLICACION
+ Fecha   : mi‚ 13/05/2026
+ Hora    : 18:06:47,57
+ Puerto  : 8081
+ App     : SistemaUniversitario v1.0.0
+ Entorno : desarrollo
+ DB      : universidad@localhost:3306
+================================================================
+ [mi‚ 13/05/2026 18:06:51,14] [INFO] Servidor Python iniciado en puerto 8081
+ [jue 14/05/2026 13:40:44,31] [INFO] Archivos de aplicacion verificados
+
+================================================================
+ INICIO DE APLICACION
+ Fecha   : jue 14/05/2026
+ Hora    : 13:40:44,37
+ Puerto  : 8080
+ App     : SistemaUniversitario v1.0.0
+ Entorno : desarrollo
+ DB      : universidad@localhost:3306
+================================================================
+ [jue 14/05/2026 13:40:45,30] [INFO] Servidor Python iniciado en puerto 8080
+ [jue 14/05/2026 13:51:12,35] [INFO] Archivos de aplicacion verificados
+
+================================================================
+ INICIO DE APLICACION
+ Fecha   : jue 14/05/2026
+ Hora    : 13:51:12,40
+ Puerto  : 8080
+ App     : SistemaUniversitario v1.0.0
+ Entorno : desarrollo
+ DB      : universidad@localhost:3306
+================================================================
+ [jue 14/05/2026 13:51:13,06] [INFO] Servidor Python iniciado en puerto 8080
+ [jue 14/05/2026 13:54:45,32] [INFO] Archivos de aplicacion verificados
+
+================================================================
+ INICIO DE APLICACION
+ Fecha   : jue 14/05/2026
+ Hora    : 13:54:45,41
+ Puerto  : 8080
+ App     : SistemaUniversitario v1.0.0
+ Entorno : desarrollo
+ DB      : universidad@localhost:3306
+================================================================
+ [jue 14/05/2026 13:54:45,70] [INFO] Servidor Python iniciado en puerto 8080
+ [jue 14/05/2026 13:55:44,61] [INFO] Archivos de aplicacion verificados
+
+================================================================
+ INICIO DE APLICACION
+ Fecha   : jue 14/05/2026
+ Hora    : 13:55:44,69
+ Puerto  : 8080
+ App     : SistemaUniversitario v1.0.0
+ Entorno : desarrollo
+ DB      : universidad@localhost:3306
+================================================================
+ [jue 14/05/2026 13:55:44,98] [INFO] Servidor Python iniciado en puerto 8080
+ [jue 14/05/2026 15:35:25,35] [INFO] Archivos de aplicacion verificados
+
+================================================================
+ INICIO DE APLICACION
+ Fecha   : jue 14/05/2026
+ Hora    : 15:35:25,44
+ Puerto  : 8080
+ App     : SistemaUniversitario v1.0.0
+ Entorno : desarrollo
+ DB      : universidad@localhost:3306
+================================================================
+ [jue 14/05/2026 15:35:25,88] [INFO] Servidor Python iniciado en puerto 8080
+[jue 14/05/2026 15:38:09,32] [INFO] Conexion a internet verificada correctamente 
+[jue 14/05/2026 15:38:09,42] [INFO] Estructura de carpetas creada correctamente 
+[jue 14/05/2026 15:38:45,47] [INFO] Git verificado OK 
+[jue 14/05/2026 15:38:45,53] [AVISO] MySQL no encontrado en el sistema 
+[jue 14/05/2026 15:38:57,96] [INFO] Repositorio clonado: https://github.com/LorenaRoa25/proyecto-universitario-lorena.git 
